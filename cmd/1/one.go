@@ -22,7 +22,7 @@ func multiplyNumbers(x ...int) int {
 
 func main() {
 	// get numbers into a slice of int's
-	fsys := os.DirFS("1")
+	fsys := os.DirFS("cmd/1")
 	contents, _ := fs.ReadFile(fsys, "numbers.txt")
 	contentsList := strings.Split(string(contents), "\n")
 	m := make(map[int]int)
@@ -43,31 +43,31 @@ func main() {
 	// keep looping until 3 values are populated in the allHighestKeys slice
 	// each loop that finds the most common value, then removes that value from the map for the next iteration
 	targetKeyNum := 3
-	var highestCount = 0
-	var highestKeys []int
-	var allHighestKeys []int
+	var lowestCount = 10
+	var lowestKeys []int
+	var allLowestKeys []int
 
-	for len(allHighestKeys) < targetKeyNum {
+	for len(allLowestKeys) < targetKeyNum {
 
 		for k, v := range m {
-			if v == highestCount {
-				highestKeys = append(highestKeys, k)
+			if v == lowestCount {
+				lowestKeys = append(lowestKeys, k)
 			}
-			if v > highestCount {
-				highestKeys = nil
-				highestKeys = append(highestKeys, k)
-				highestCount = v
+			if v < lowestCount {
+				lowestKeys = nil
+				lowestKeys = append(lowestKeys, k)
+				lowestCount = v
 			}
 		}
-		for _, v := range highestKeys {
+		for _, v := range lowestKeys {
 			delete(m, v)
 		}
-		allHighestKeys = append(allHighestKeys, highestKeys...)
-		highestKeys = nil
-		highestCount = 0
+		allLowestKeys = append(allLowestKeys, lowestKeys...)
+		lowestKeys = nil
+		lowestCount = 10
 	}
 
-	fmt.Print(multiplyNumbers(allHighestKeys...))
+	fmt.Print(multiplyNumbers(allLowestKeys...))
 	os.Exit(0)
 
 }
